@@ -1,4 +1,4 @@
-# TextConverter
+# AS Text Converter
 
 [![Version](https://img.shields.io/badge/Version-1.0-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
 [![AutoHotkey](https://img.shields.io/badge/Language-AutoHotkey_v2-green.svg)](https://www.autohotkey.com/)
