@@ -26,6 +26,7 @@ TextConverter, **AutoHotkey v2.0** ile geliştirilmiş bir Windows masaüstü ar
 - **Temizleme seçenekleri:** ASCII rakamlarını veya noktalama işaretleri ve sembolleri kaldırın.
 - **Kolay giriş ve çıktı:** Giriş alanında bir `.txt` dosyası açın; metni yapıştırın veya alanlardan birindeki metni kopyalayın; dönüştürülen metni UTF-8 `.txt` dosyası olarak kaydedin; girişi temizleyin ya da metni giriş alanına sürükleyin. Sürüklenen dosyaların içeriği yerine dosya adları eklenir.
 - **Ayarlanabilir arayüz:** Pencereyi yeniden boyutlandırın ve giriş/çıktı alanlarının boyutlarını ayırıcı çubukları sürükleyerek değiştirin.
+- **Uygulama menüsü:** Metin açma/kaydetme, giriş alanını temizleme/yapıştırma/kopyalama, alfabe klasörünü açma/alfabeleri yenileme ve pencereyi her zaman üstte tutma gibi File, Edit ve View işlemlerini kullanın. Help menüsünde About bulunur.
 - **Sistem tepsisi menüsü:** Tepsi menüsünden TextConverter'ı açın veya uygulamadan çıkın; standart AutoHotkey menü öğeleri kaldırılmıştır. Tepsi ve uygulama penceresinde `icons/app.ico` kullanılır.
 - **İsteğe bağlı yardımcılar:** Boş olmayan sonuçları otomatik kopyalayın, yapıştırılan metni seçin ve pencereyi her zaman üstte tutun.
 - **Kalıcı ayarlar:** Dönüştürme seçenekleri ve arayüz boyutları, uygulama kapatıldığında `settings.ini` dosyasına kaydedilir.

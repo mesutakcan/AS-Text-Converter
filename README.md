@@ -26,6 +26,7 @@ TextConverter is a Windows desktop utility built with **AutoHotkey v2.0**. It co
 - **Cleanup options:** remove ASCII digits or punctuation/symbols.
 - **Convenient input and output:** open a `.txt` file in the input, paste or copy either text field, save converted text as a UTF-8 `.txt` file, clear the input, or drag text into the input area. Dragging files inserts their names.
 - **Adjustable interface:** resize the window and drag the splitters to change the input and output areas.
+- **Application menu:** use File, Edit, and View actions such as opening/saving text, clearing/pasting/copying text, opening or refreshing alphabets, and toggling always-on-top. The Help menu includes About.
 - **System tray menu:** open Text Converter or exit from the tray; the standard AutoHotkey menu items are removed. The tray and application window use `icons/app.ico`.
 - **Optional helpers:** automatically copy non-empty results, select pasted text, and keep the window on top.
 - **Persistent settings:** conversion options and layout dimensions are saved to `settings.ini` when the application closes.

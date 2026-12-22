@@ -23,6 +23,9 @@ mesutakcan.blogspot.com
 #Include IconButton.ahk
 #Include CtrlToolTip.ahk
 
+appName := "AS Text Converter"
+appVer := "v1.1"
+
 SettingsFile := A_ScriptDir "\settings.ini"
 AlphabetsDir := A_ScriptDir "\alphabets"
 ActiveAlphabetMap := Map()
@@ -52,6 +55,35 @@ A_TrayMenu.Default := "Open Text Converter"
 ; Create the GUI
 MyGui := Gui("+Resize", "Text Converter")
 MyGui.SetFont("s10", "Segoe UI")
+
+MainMenu := MenuBar()
+FileMenu := Menu()
+FileMenu.Add("&Open text file...", OpenTextFile)
+FileMenu.Add("&Save converted text...", SaveResult)
+FileMenu.Add()
+FileMenu.Add("E&xit", (*) => ExitApp())
+
+EditMenu := Menu()
+EditMenu.Add("&Clear input", ClearAll)
+EditMenu.Add()
+EditMenu.Add("&Paste input", PasteInput)
+EditMenu.Add("Copy &input", CopyInput)
+EditMenu.Add("Copy &result", CopyResult)
+
+ViewMenu := Menu()
+ViewMenu.Add("&Always on top", OnAlwaysOnTopMenuClick)
+ViewMenu.Add()
+ViewMenu.Add("Open &alphabets folder", OpenAlphabetsFolder)
+ViewMenu.Add("&Refresh alphabets", RefreshAlphabets)
+
+HelpMenu := Menu()
+HelpMenu.Add("&About...", About)
+
+MainMenu.Add("&File", FileMenu)
+MainMenu.Add("&Edit", EditMenu)
+MainMenu.Add("&View", ViewMenu)
+MainMenu.Add("Help", HelpMenu)
+MyGui.MenuBar := MainMenu
 
 ; Header and character counter
 MyGui.Add("Text", "xm y10", "Original Text:")
@@ -161,7 +193,7 @@ BtnClearCustomDel.OnEvent("Click", (*) => ClearCustomField(EditCustomDel))
 BtnClearCustomRep1.OnEvent("Click", (*) => ClearCustomField(EditCustomRep1))
 BtnClearCustomRep2.OnEvent("Click", (*) => ClearCustomField(EditCustomRep2))
 
-ChkAlwaysOnTop.OnEvent("Click", ToggleOnTop)
+ChkAlwaysOnTop.OnEvent("Click", OnAlwaysOnTopClick)
 BtnClear.OnEvent("Click", ClearAll)
 BtnOpenInput.OnEvent("Click", OpenTextFile)
 BtnPaste.OnEvent("Click", PasteInput)
@@ -212,6 +244,7 @@ for item in BottomControls {
 }
 
 LoadSettings()
+SyncAlwaysOnTopMenu()
 MyGui.OnEvent("Size", OnGuiSize)
 MyGui.OnEvent("Close", CleanupAndSaveSettings)
 OnExit(CleanupAndSaveSettings)
@@ -630,6 +663,8 @@ SetOutputText(text) {
 	if (BtnSave.Enabled != shouldEnable) {
 		BtnSave.Enabled := shouldEnable
 	}
+	SyncMenuItemEnabled(EditMenu, "Copy &result", shouldEnable)
+	SyncMenuItemEnabled(FileMenu, "&Save converted text...", shouldEnable)
 }
 
 UpdateCounters(str) {
@@ -645,6 +680,7 @@ UpdateInputCopyButton(hasText) {
 	if (BtnCopyInput.Enabled != hasText) {
 		BtnCopyInput.Enabled := hasText
 	}
+	SyncMenuItemEnabled(EditMenu, "Copy &input", hasText)
 }
 
 UpdateClearButtons(inputHasText, customDeleteHasText, customReplaceFromHasText, customReplaceToHasText) {
@@ -652,6 +688,7 @@ UpdateClearButtons(inputHasText, customDeleteHasText, customReplaceFromHasText, 
 	if (BtnClear.Enabled != inputHasText) {
 		BtnClear.Enabled := inputHasText
 	}
+	SyncMenuItemEnabled(EditMenu, "&Clear input", inputHasText)
 	if (BtnClearCustomDel.Enabled != customDeleteHasText) {
 		BtnClearCustomDel.Enabled := customDeleteHasText
 	}
@@ -1151,6 +1188,33 @@ ToggleOnTop(*) {
 	WinSetAlwaysOnTop(ChkAlwaysOnTop.Value, MyGui)
 }
 
+OnAlwaysOnTopClick(*) {
+	ToggleOnTop()
+	SyncAlwaysOnTopMenu()
+}
+
+OnAlwaysOnTopMenuClick(*) {
+	ChkAlwaysOnTop.Value := !ChkAlwaysOnTop.Value
+	ToggleOnTop()
+	SyncAlwaysOnTopMenu()
+}
+
+SyncAlwaysOnTopMenu(*) {
+	if (ChkAlwaysOnTop.Value) {
+		ViewMenu.Check("&Always on top")
+	} else {
+		ViewMenu.Uncheck("&Always on top")
+	}
+}
+
+SyncMenuItemEnabled(menuObj, itemName, enabled) {
+	if (enabled) {
+		menuObj.Enable(itemName)
+	} else {
+		menuObj.Disable(itemName)
+	}
+}
+
 CreateSplitterBar(w, h) {
 	global MyGui
 	hit := MyGui.Add("Text", "xm y+2 w" w " h" h " +0x100")
@@ -1505,4 +1569,23 @@ SaveSettings(*) {
 	IniWrite(EditOutputH, SettingsFile, "Layout", "EditOutputH")
 
 	SettingsSaved := true
+}
+
+; About dialog
+About(*) {
+	MyGui.Opt("+OwnDialogs")
+	MsgBox(Format("
+	(
+		{1}
+		{2}
+		
+		©2026
+		Mesut Akcan
+		makcan@gmail.com
+		
+		mesutakcan.blogspot.com
+		github.com/mesutakcan
+		youtube.com/mesutakcan
+	)",
+		appName, appVer), "About", "Owner" MyGui.Hwnd)
 }
