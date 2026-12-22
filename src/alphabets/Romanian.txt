@@ -1,0 +1,16 @@
+; Romanian to English (ASCII)
+; locale: ro-RO
+Ă=A
+Â=A
+Î=I
+Ș=S
+Ş=S
+Ț=T
+Ţ=T
+ă=a
+â=a
+î=i
+ș=s
+ş=s
+ț=t
+ţ=t

@@ -1,0 +1,34 @@
+; French to English (ASCII)
+; locale: fr-FR
+À=A
+Â=A
+Æ=AE
+Ç=C
+É=E
+È=E
+Ê=E
+Ë=E
+Î=I
+Ï=I
+Ô=O
+Œ=OE
+Ù=U
+Û=U
+Ü=U
+Ÿ=Y
+à=a
+â=a
+æ=ae
+ç=c
+é=e
+è=e
+ê=e
+ë=e
+î=i
+ï=i
+ô=o
+œ=oe
+ù=u
+û=u
+ü=u
+ÿ=y

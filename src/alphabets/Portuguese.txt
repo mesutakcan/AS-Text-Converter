@@ -1,0 +1,26 @@
+; Portuguese to English (ASCII)
+; locale: pt-PT
+Á=A
+À=A
+Â=A
+Ã=A
+Ç=C
+É=E
+Ê=E
+Í=I
+Ó=O
+Ô=O
+Õ=O
+Ú=U
+á=a
+à=a
+â=a
+ã=a
+ç=c
+é=e
+ê=e
+í=i
+ó=o
+ô=o
+õ=o
+ú=u

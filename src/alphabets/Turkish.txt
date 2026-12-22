@@ -1,0 +1,14 @@
+; Turkish to English (ASCII)
+; locale: tr-TR
+Ç=C
+Ğ=G
+İ=I
+Ö=O
+Ş=S
+Ü=U
+ç=c
+ğ=g
+ı=i
+ö=o
+ş=s
+ü=u

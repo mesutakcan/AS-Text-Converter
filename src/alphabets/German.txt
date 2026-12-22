@@ -1,0 +1,10 @@
+; German to English (ASCII)
+; locale: de-DE
+Ä=AE
+Ö=OE
+Ü=UE
+ä=ae
+ö=oe
+ü=ue
+ß=ss
+ẞ=SS

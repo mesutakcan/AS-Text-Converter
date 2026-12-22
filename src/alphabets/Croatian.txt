@@ -1,0 +1,12 @@
+; Croatian to English (ASCII)
+; locale: hr-HR
+Č=C
+Ć=C
+Đ=Dj
+Š=S
+Ž=Z
+č=c
+ć=c
+đ=dj
+š=s
+ž=z
