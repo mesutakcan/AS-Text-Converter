@@ -107,6 +107,12 @@ Example (`alphabets/Turkish.txt`):
 ö=o
 ş=s
 ü=u
+Â=A
+Î=I
+Û=U
+â=a
+î=i
+û=u
 ```
 
 For custom character replacement, enter the source characters in the first field and their replacements in the second. Replacement is enabled only when both fields contain the same number of characters; each source character is paired with the character in the same position.
