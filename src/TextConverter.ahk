@@ -2,8 +2,8 @@
 AS Text Converter
 Open source utility that converts text using various algorithms.
 =============================
-v1.0
-22/12/2026
+v1.2
+23/12/2026
 =============================
 Mesut Akcan
 makcan@gmail.com
@@ -16,7 +16,7 @@ mesutakcan.blogspot.com
 
 ;@Ahk2Exe-SetName AS Text Converter
 ;@Ahk2Exe-SetDescription Converts text using various algorithms
-;@Ahk2Exe-SetFileVersion 1.0
+;@Ahk2Exe-SetFileVersion 1.2
 ;@Ahk2Exe-SetCopyright ©2026 Mesut Akcan
 ;@Ahk2Exe-SetMainIcon icons\app.ico
 
@@ -24,7 +24,7 @@ mesutakcan.blogspot.com
 #Include CtrlToolTip.ahk
 
 appName := "AS Text Converter"
-appVer := "v1.1"
+appVer := "v1.2"
 
 SettingsFile := A_ScriptDir "\settings.ini"
 AlphabetsDir := A_ScriptDir "\alphabets"
@@ -56,6 +56,10 @@ A_TrayMenu.Default := "Open Text Converter"
 MyGui := Gui("+Resize", "Text Converter")
 MyGui.SetFont("s10", "Segoe UI")
 
+AutoCopy := false
+SelectPasted := true
+AlwaysOnTop := false
+
 MainMenu := MenuBar()
 FileMenu := Menu()
 FileMenu.Add("&Open text file...", OpenTextFile)
@@ -71,17 +75,21 @@ EditMenu.Add("Copy &input", CopyInput)
 EditMenu.Add("Copy &result", CopyResult)
 
 ViewMenu := Menu()
-ViewMenu.Add("&Always on top", OnAlwaysOnTopMenuClick)
-ViewMenu.Add()
 ViewMenu.Add("Open &alphabets folder", OpenAlphabetsFolder)
 ViewMenu.Add("&Refresh alphabets", RefreshAlphabets)
 
+SettingsMenu := Menu()
+SettingsMenu.Add("&Copy automatically", OnSettingsMenuClick)
+SettingsMenu.Add("&Select pasted text", OnSettingsMenuClick)
+SettingsMenu.Add("Always on &top", OnSettingsMenuClick)
+
 HelpMenu := Menu()
-HelpMenu.Add("&About...", About)
+HelpMenu.Add("&About...`tF1", About)
 
 MainMenu.Add("&File", FileMenu)
 MainMenu.Add("&Edit", EditMenu)
 MainMenu.Add("&View", ViewMenu)
+MainMenu.Add("&Settings", SettingsMenu)
 MainMenu.Add("Help", HelpMenu)
 MyGui.MenuBar := MainMenu
 
@@ -160,22 +168,17 @@ BtnClearCustomRep2 := TrackBottom(IconButton(MyGui, "x+3 yp w24 h24"))
 BtnClearCustomRep2.SetIcon(A_ScriptDir "\icons\clear.ico", 1, 16, "center")
 
 ; 4. Group: Extra cleanup
-TrackBottom(MyGui.Add("GroupBox", "xm y+22 w460 h90 Section", "Extra Cleanup"))
-ChkCleanNumbers := TrackBottom(MyGui.Add("CheckBox", "xs+12 ys+25 w140", "Remove numbers"))
-ChkMergeLines := TrackBottom(MyGui.Add("CheckBox", "x+12 yp w120", "Merge lines"))
+GrpCleanup := TrackBottom(MyGui.Add("GroupBox", "xm y+22 w460 h85 Section", "Extra Cleanup"))
+ChkCleanNumbers := TrackBottom(MyGui.Add("CheckBox", "xs+12 ys+25", "Remove numbers"))
+ChkMergeLines := TrackBottom(MyGui.Add("CheckBox", "x+12 yp", "Merge lines"))
+ChkRemoveNonAscii := TrackBottom(MyGui.Add("CheckBox", "x+12 yp", "Remove non-ASCII characters"))
 ChkCleanSpecial := TrackBottom(MyGui.Add("CheckBox", "xs+12 y+12", "Remove all punctuation (.,:;!?-_/()[]{} etc.)"))
-
-; 5. Group: Settings
-GrpSettings := TrackBottom(MyGui.Add("GroupBox", "xm y+22 w460 h60 Section", "Settings"))
-ChkAutoCopy := TrackBottom(MyGui.Add("CheckBox", "xs+12 ys+25", "Copy automatically"))
-ChkSelectPasted := TrackBottom(MyGui.Add("CheckBox", "x+14 yp Checked", "Select pasted text"))
-ChkAlwaysOnTop := TrackBottom(MyGui.Add("CheckBox", "x+14 yp", "Always on top"))
 
 ; Event handlers
 Controls := [RadSpaceKeep, RadSpaceDel, RadSpaceRep,
 	RadCaseKeep, RadCaseLower, RadCaseUpper, RadCaseTitle,
-	ChkCleanSpecial, ChkSingleSpace, ChkAutoCopy, ChkCleanNumbers,
-	ChkCustomDel, ChkCustomRep, ChkTransliterate, ChkMergeLines]
+	ChkCleanSpecial, ChkSingleSpace, ChkCleanNumbers,
+	ChkCustomDel, ChkCustomRep, ChkTransliterate, ChkMergeLines, ChkRemoveNonAscii]
 
 for ctrl in Controls {
 	ctrl.OnEvent("Click", (*) => ConvertText())
@@ -193,7 +196,6 @@ BtnClearCustomDel.OnEvent("Click", (*) => ClearCustomField(EditCustomDel))
 BtnClearCustomRep1.OnEvent("Click", (*) => ClearCustomField(EditCustomRep1))
 BtnClearCustomRep2.OnEvent("Click", (*) => ClearCustomField(EditCustomRep2))
 
-ChkAlwaysOnTop.OnEvent("Click", OnAlwaysOnTopClick)
 BtnClear.OnEvent("Click", ClearAll)
 BtnOpenInput.OnEvent("Click", OpenTextFile)
 BtnPaste.OnEvent("Click", PasteInput)
@@ -208,18 +210,17 @@ AddTip(BtnCopy, "Copy the converted text")
 AddTip(BtnSave, "Save the converted text to a text file")
 AddTip(BtnCopyInput, "Copy the original text")
 AddTip(EditSpaceRep, "Each space is replaced with this text")
-AddTip(ChkSelectPasted, "Select the pasted text so the next paste replaces it")
 AddTip(BtnOpenAlphabets, "Open the alphabets folder")
 AddTip(BtnRefreshAlphabets, "Reload the alphabet files")
 AddTip(DdlAlphabet, "Language rules for character replacement. Letter case follows the language when character replacement is off")
 AddTip(ChkTransliterate, "Replace the language's special letters with ASCII equivalents")
 AddTip(ChkMergeLines, "Replace one or more line breaks with a single space")
+AddTip(ChkRemoveNonAscii, "Runs after character replacement. Accented and non-Latin letters that are not replaced are removed")
 AddTip(BtnClearCustomDel, "Clear this field")
 AddTip(BtnClearCustomRep1, "Clear this field")
 AddTip(BtnClearCustomRep2, "Clear this field")
 AddTip(EditCustomRep1, "Both fields must have the same number of characters to enable replacement")
 AddTip(EditCustomRep2, "Both fields must have the same number of characters to enable replacement")
-AddTip(ChkAutoCopy, "Copy the result to the clipboard after every change")
 
 ; Save layout measurements
 MarginX := MyGui.MarginX
@@ -230,7 +231,7 @@ TxtCharCount.GetPos(, , &CharCountW)
 LblOutput.GetPos(, , , &LblOutputH)
 BtnClear.GetPos(, , &BtnClearW, &BtnRowH)
 LblLanguage.GetPos(, &OptionsOriginY)
-GrpSettings.GetPos(, &grpY, , &grpH)
+GrpCleanup.GetPos(, &grpY, , &grpH)
 
 GapBetweenEdits := 3 + BtnRowH + 4 + SplitterH + 6 + LblOutputH + 4
 GapAfterOutput := 3 + BtnRowH + 4 + SplitterH + 10
@@ -244,14 +245,18 @@ for item in BottomControls {
 }
 
 LoadSettings()
-SyncAlwaysOnTopMenu()
+SyncSettingsMenu()
 MyGui.OnEvent("Size", OnGuiSize)
-MyGui.OnEvent("Close", CleanupAndSaveSettings)
+MyGui.OnEvent("Close", (*) => ExitApp())
 OnExit(CleanupAndSaveSettings)
 OnMessage(0x0020, OnSetCursor)
 OnMessage(0x0201, OnSplitterLButtonDown)
 OnMessage(0x0200, OnSplitterMouseMove)
 OnMessage(0x0202, OnSplitterLButtonUp)
+
+HotIfWinActive("ahk_id " MyGui.Hwnd)
+Hotkey("F1", About)
+HotIfWinActive()
 
 EditDropTarget := RegisterEditDropTarget(EditInput, InsertDroppedText, InsertDroppedFileNames)
 
@@ -265,7 +270,7 @@ MyGui.Show("w" initClientW " h" initClientH)
 MyGui.Opt("+MinSize" (MinEditW + MarginX * 2) "x" (FixedChromeH + MinEditH * 2))
 FitWindowToWorkArea()
 
-if (ChkAlwaysOnTop.Value) {
+if (AlwaysOnTop) {
 	ToggleOnTop()
 }
 
@@ -397,7 +402,7 @@ OpenAlphabetsFolder(*) {
 }
 
 ApplyCharacterMap(str, characterMap) {
-	chars := StrSplit(str)
+	chars := SplitChars(str)
 	result := ""
 	for index, char in chars {
 		if (!characterMap.Has(char)) {
@@ -511,14 +516,31 @@ TitleCase(str, locale := "") {
 	return result
 }
 
+; StrSplit() separates surrogate pairs, so they are joined back into one character
+SplitChars(str) {
+	chars := []
+	for unit in StrSplit(str) {
+		code := Ord(unit)
+		if (code >= 0xDC00 && code <= 0xDFFF && chars.Length > 0) {
+			prev := chars[chars.Length]
+			if (StrLen(prev) = 1 && Ord(prev) >= 0xD800 && Ord(prev) <= 0xDBFF) {
+				chars[chars.Length] := prev unit
+				continue
+			}
+		}
+		chars.Push(unit)
+	}
+	return chars
+}
+
 RemoveCharacters(str, charsToRemove) {
 	removeMap := Map()
-	for char in StrSplit(charsToRemove) {
+	for char in SplitChars(charsToRemove) {
 		removeMap[char] := true
 	}
 
 	result := ""
-	for char in StrSplit(str) {
+	for char in SplitChars(str) {
 		if (!removeMap.Has(char)) {
 			result .= char
 		}
@@ -527,8 +549,8 @@ RemoveCharacters(str, charsToRemove) {
 }
 
 ValidateAndConvert(*) {
-	len1 := StrLen(EditCustomRep1.Value)
-	len2 := StrLen(EditCustomRep2.Value)
+	len1 := SplitChars(NormalizeNFC(EditCustomRep1.Value)).Length
+	len2 := SplitChars(NormalizeNFC(EditCustomRep2.Value)).Length
 
 	; Enable replacement only when both character lists are non-empty and the same length
 	if (len1 > 0 && len1 == len2) {
@@ -583,10 +605,13 @@ ConvertText() {
 		return
 	}
 
+	; Composed form lets decomposed (NFD) text match the character rules
+	str := NormalizeNFC(str)
+
 	; 1. Replace custom characters when enabled
 	if (ChkCustomRep.Enabled && ChkCustomRep.Value) {
-		charsFrom := StrSplit(EditCustomRep1.Value)
-		charsTo := StrSplit(EditCustomRep2.Value)
+		charsFrom := SplitChars(NormalizeNFC(EditCustomRep1.Value))
+		charsTo := SplitChars(NormalizeNFC(EditCustomRep2.Value))
 		CustomMap := Map()
 		loop charsFrom.Length {
 			if (!CustomMap.Has(charsFrom[A_Index])) {
@@ -598,13 +623,12 @@ ConvertText() {
 
 	; 2. Replace characters using the selected alphabet table
 	if (ChkTransliterate.Value && ActiveAlphabetMap.Count > 0) {
-		str := NormalizeNFC(str)
 		str := ApplyCharacterMap(str, ActiveAlphabetMap)
 	}
 
 	; 3. Remove custom characters when enabled
 	if (ChkCustomDel.Value && EditCustomDel.Value != "") {
-		str := RemoveCharacters(str, EditCustomDel.Value)
+		str := RemoveCharacters(str, NormalizeNFC(EditCustomDel.Value))
 	}
 
 	; 4. Remove numbers
@@ -617,18 +641,26 @@ ConvertText() {
 		str := RegExReplace(str, "[^\p{L}\p{M}\p{N}\s]", "")
 	}
 
-	; 6. Merge lines
+	; 6. Remove non-ASCII characters
+	if (ChkRemoveNonAscii.Value) {
+		; Non-ASCII spaces become plain spaces so that words do not run together
+		str := RegExReplace(str, "[\x{00A0}\x{2000}-\x{200A}\x{202F}\x{205F}\x{3000}]", " ")
+		str := RegExReplace(str, "[^\x00-\x7F]", "")
+	}
+
+	; 7. Merge lines
 	if (ChkMergeLines.Value) {
 		str := RegExReplace(str, "\R+", " ")
 	}
 
-	; 7. Collapse repeated spaces
+	; 8. Collapse repeated spaces
 	if (ChkSingleSpace.Value) {
 		str := RegExReplace(str, "\h{2,}", " ")
 	}
 
-	; 8. Convert letter case
-	caseLocale := ChkTransliterate.Value ? "" : ActiveLocale
+	; 9. Convert letter case
+	; Locale-specific casing could turn "i" back into a non-ASCII letter
+	caseLocale := (ChkTransliterate.Value || ChkRemoveNonAscii.Value) ? "" : ActiveLocale
 	if (RadCaseLower.Value) {
 		str := ConvertCase(str, "lower", caseLocale)
 	} else if (RadCaseUpper.Value) {
@@ -637,7 +669,7 @@ ConvertText() {
 		str := ConvertCase(str, "title", caseLocale)
 	}
 
-	; 9. Process spaces
+	; 10. Process spaces
 	if (RadSpaceDel.Value) {
 		str := RegExReplace(str, "\h+", "")
 	} else if (RadSpaceRep.Value) {
@@ -648,7 +680,7 @@ ConvertText() {
 	SetOutputText(str)
 
 	; Copy automatically when enabled
-	if (ChkAutoCopy.Value && str != "") {
+	if (AutoCopy && str != "") {
 		SetTimer(CopyResult, -300)
 	}
 }
@@ -711,6 +743,9 @@ CopyInput(*) {
 OpenTextFile(*) {
 	global EditInput, MyGui, LargeInputFileThreshold, IsNormalizingInput
 
+	; Owned dialogs stay above the main window when it is always on top
+	MyGui.Opt("+OwnDialogs")
+
 	path := FileSelect("1", , "Open text file", "Text files (*.txt)")
 	if (path = "") {
 		return
@@ -730,7 +765,7 @@ OpenTextFile(*) {
 			}
 		}
 
-		text := FileRead(path, "UTF-8")
+		text := ReadTextFile(path)
 	} catch as err {
 		MsgBox("Could not open the text file.`n`n" err.Message, "Open failed", "Iconx")
 		return
@@ -749,6 +784,35 @@ OpenTextFile(*) {
 	SendMessage(0x00B7, 0, 0, EditInput, MyGui) ; EM_SCROLLCARET
 }
 
+ReadTextFile(path) {
+	data := FileRead(path, "RAW")
+	size := data.Size
+	if (size = 0) {
+		return ""
+	}
+
+	if (size >= 3 && NumGet(data, 0, "UChar") = 0xEF && NumGet(data, 1, "UChar") = 0xBB && NumGet(data, 2, "UChar") = 0xBF) {
+		return StrGet(data.Ptr + 3, size - 3, "UTF-8")
+	}
+	if (size >= 2 && NumGet(data, 0, "UShort") = 0xFEFF) {
+		return StrGet(data.Ptr + 2, (size - 2) // 2, "UTF-16")
+	}
+	if (size >= 2 && NumGet(data, 0, "UShort") = 0xFFFE) {
+		count := (size - 2) // 2
+		if (count = 0) {
+			return ""
+		}
+		swapped := Buffer(count * 2)
+		; LCMAP_BYTEREV converts UTF-16 BE to the native little-endian order
+		DllCall("LCMapStringW", "UInt", 0x400, "UInt", 0x800, "Ptr", data.Ptr + 2, "Int", count, "Ptr", swapped, "Int", count)
+		return StrGet(swapped, count, "UTF-16")
+	}
+
+	; MB_ERR_INVALID_CHARS makes the call fail if the bytes are not valid UTF-8
+	isUtf8 := DllCall("MultiByteToWideChar", "UInt", 65001, "UInt", 0x8, "Ptr", data, "Int", size, "Ptr", 0, "Int", 0, "Int")
+	return StrGet(data, size, isUtf8 ? "UTF-8" : "CP0")
+}
+
 CopyResult(*) {
 	text := EditOutput.Value
 	if (text = "") {
@@ -763,6 +827,9 @@ SaveResult(*) {
 	if (text = "") {
 		return
 	}
+
+	; Owned dialogs stay above the main window when it is always on top
+	MyGui.Opt("+OwnDialogs")
 
 	path := FileSelect("S16", "ConvertedText.txt", "Save converted text", "Text files (*.txt)")
 	if (path = "") {
@@ -836,6 +903,7 @@ NormalizeEditInputLineEndings() {
 }
 
 PasteInput(*) {
+	MyGui.Opt("+OwnDialogs")
 	try {
 		text := A_Clipboard
 	} catch as err {
@@ -892,7 +960,7 @@ ReplaceEditRange(text, selectionStart, selectionEnd) {
 	SendMessage(0x00B1, selectionStart, selectionEnd, EditInput, MyGui)
 	SendMessage(0x00C2, 1, StrPtr(text), EditInput, MyGui)
 	insertEnd := selectionStart + StrLen(text)
-	SendMessage(0x00B1, ChkSelectPasted.Value ? selectionStart : insertEnd, insertEnd, EditInput, MyGui)
+	SendMessage(0x00B1, SelectPasted ? selectionStart : insertEnd, insertEnd, EditInput, MyGui)
 	SendMessage(0x00B7, 0, 0, EditInput, MyGui)
 }
 
@@ -963,7 +1031,7 @@ InsertDroppedFileNames(FileArray, X, Y) {
 
 	SendMessage(0x00C2, 1, StrPtr(names), EditInput, MyGui)
 
-	if (ChkSelectPasted.Value) {
+	if (SelectPasted) {
 		selectStart := selectionStart + addedPrefix
 		selectEnd := selectionStart + StrLen(names) - addedSuffix
 	} else {
@@ -1185,25 +1253,36 @@ class OleDropTarget {
 }
 
 ToggleOnTop(*) {
-	WinSetAlwaysOnTop(ChkAlwaysOnTop.Value, MyGui)
+	WinSetAlwaysOnTop(AlwaysOnTop, MyGui)
 }
 
-OnAlwaysOnTopClick(*) {
-	ToggleOnTop()
-	SyncAlwaysOnTopMenu()
+OnSettingsMenuClick(itemName, *) {
+	global AutoCopy, SelectPasted, AlwaysOnTop
+
+	switch itemName {
+		case "&Copy automatically":
+			AutoCopy := !AutoCopy
+			ConvertText()
+		case "&Select pasted text":
+			SelectPasted := !SelectPasted
+		case "Always on &top":
+			AlwaysOnTop := !AlwaysOnTop
+			ToggleOnTop()
+	}
+	SyncSettingsMenu()
 }
 
-OnAlwaysOnTopMenuClick(*) {
-	ChkAlwaysOnTop.Value := !ChkAlwaysOnTop.Value
-	ToggleOnTop()
-	SyncAlwaysOnTopMenu()
+SyncSettingsMenu() {
+	SyncMenuItemChecked(SettingsMenu, "&Copy automatically", AutoCopy)
+	SyncMenuItemChecked(SettingsMenu, "&Select pasted text", SelectPasted)
+	SyncMenuItemChecked(SettingsMenu, "Always on &top", AlwaysOnTop)
 }
 
-SyncAlwaysOnTopMenu(*) {
-	if (ChkAlwaysOnTop.Value) {
-		ViewMenu.Check("&Always on top")
+SyncMenuItemChecked(menuObj, itemName, checked) {
+	if (checked) {
+		menuObj.Check(itemName)
 	} else {
-		ViewMenu.Uncheck("&Always on top")
+		menuObj.Uncheck(itemName)
 	}
 }
 
@@ -1448,7 +1527,7 @@ LoadSettings() {
 	global SettingsFile, ChkTransliterate, DdlAlphabet, RadSpaceKeep, RadSpaceDel, RadSpaceRep, EditSpaceRep
 	global RadCaseKeep, RadCaseLower, RadCaseUpper, RadCaseTitle, ChkSingleSpace
 	global ChkCustomDel, EditCustomDel, ChkCustomRep, EditCustomRep1, EditCustomRep2, ChkMergeLines
-	global ChkCleanSpecial, ChkCleanNumbers, ChkAutoCopy, ChkSelectPasted, ChkAlwaysOnTop
+	global ChkCleanSpecial, ChkCleanNumbers, ChkRemoveNonAscii, AutoCopy, SelectPasted, AlwaysOnTop
 	global CurrentEditW, EditInputH, EditOutputH, MinEditW, MinEditH
 
 	ChkTransliterate.Value := ReadBoolSetting("Conversion", "Transliterate", ChkTransliterate.Value)
@@ -1475,6 +1554,7 @@ LoadSettings() {
 
 	ChkSingleSpace.Value := ReadBoolSetting("Conversion", "SingleSpace", ChkSingleSpace.Value)
 	ChkMergeLines.Value := ReadBoolSetting("Conversion", "MergeLines", ChkMergeLines.Value)
+	ChkRemoveNonAscii.Value := ReadBoolSetting("Conversion", "RemoveNonAscii", ChkRemoveNonAscii.Value)
 	ChkCustomDel.Value := ReadBoolSetting("Custom", "DeleteEnabled", ChkCustomDel.Value)
 	EditCustomDel.Value := IniRead(SettingsFile, "Custom", "DeleteChars", EditCustomDel.Value)
 	ChkCustomRep.Value := ReadBoolSetting("Custom", "ReplaceEnabled", ChkCustomRep.Value)
@@ -1482,9 +1562,9 @@ LoadSettings() {
 	EditCustomRep2.Value := IniRead(SettingsFile, "Custom", "ReplaceTo", EditCustomRep2.Value)
 	ChkCleanSpecial.Value := ReadBoolSetting("Options", "CleanPunctuation", ChkCleanSpecial.Value)
 	ChkCleanNumbers.Value := ReadBoolSetting("Options", "CleanNumbers", ChkCleanNumbers.Value)
-	ChkAutoCopy.Value := ReadBoolSetting("Options", "AutoCopy", ChkAutoCopy.Value)
-	ChkSelectPasted.Value := ReadBoolSetting("Options", "SelectPasted", ChkSelectPasted.Value)
-	ChkAlwaysOnTop.Value := ReadBoolSetting("Options", "AlwaysOnTop", ChkAlwaysOnTop.Value)
+	AutoCopy := ReadBoolSetting("Options", "AutoCopy", AutoCopy)
+	SelectPasted := ReadBoolSetting("Options", "SelectPasted", SelectPasted)
+	AlwaysOnTop := ReadBoolSetting("Options", "AlwaysOnTop", AlwaysOnTop)
 
 	CurrentEditW := Max(MinEditW, ReadIntSetting("Layout", "EditWidth", CurrentEditW))
 	EditInputH := Max(MinEditH, ReadIntSetting("Layout", "EditInputH", EditInputH))
@@ -1510,13 +1590,21 @@ IniWriteText(value, section, key) {
 	IniWrite('"' value '"', SettingsFile, section, key)
 }
 
-CleanupAndSaveSettings(*) {
+CleanupAndSaveSettings(exitReason := "", *) {
 	global EditDropTarget
 	if (IsObject(EditDropTarget)) {
 		EditDropTarget.Dispose()
 		EditDropTarget := 0
 	}
-	SaveSettings()
+	try {
+		SaveSettings()
+	} catch OSError as err {
+		; A message box would hold up Windows logoff and shutdown
+		if (exitReason != "Logoff" && exitReason != "Shutdown") {
+			MsgBox("Settings could not be saved. Make sure settings.ini and its folder are writable.`n`n"
+				SettingsFile "`n`n" err.Message, "Settings not saved", "Icon! 0x40000")
+		}
+	}
 }
 
 SaveSettings(*) {
@@ -1524,7 +1612,7 @@ SaveSettings(*) {
 	global RadSpaceKeep, RadSpaceDel, RadSpaceRep, EditSpaceRep
 	global RadCaseKeep, RadCaseLower, RadCaseUpper, RadCaseTitle, ChkSingleSpace
 	global ChkCustomDel, EditCustomDel, ChkCustomRep, EditCustomRep1, EditCustomRep2, ChkMergeLines
-	global ChkCleanSpecial, ChkCleanNumbers, ChkAutoCopy, ChkSelectPasted, ChkAlwaysOnTop
+	global ChkCleanSpecial, ChkCleanNumbers, ChkRemoveNonAscii, AutoCopy, SelectPasted, AlwaysOnTop
 	global CurrentEditW, EditInputH, EditOutputH
 
 	if (SettingsSaved) {
@@ -1554,6 +1642,7 @@ SaveSettings(*) {
 	IniWrite(caseMode, SettingsFile, "Conversion", "CaseMode")
 	IniWrite(ChkSingleSpace.Value, SettingsFile, "Conversion", "SingleSpace")
 	IniWrite(ChkMergeLines.Value, SettingsFile, "Conversion", "MergeLines")
+	IniWrite(ChkRemoveNonAscii.Value, SettingsFile, "Conversion", "RemoveNonAscii")
 	IniWrite(ChkCustomDel.Value, SettingsFile, "Custom", "DeleteEnabled")
 	IniWriteText(EditCustomDel.Value, "Custom", "DeleteChars")
 	IniWrite(ChkCustomRep.Value, SettingsFile, "Custom", "ReplaceEnabled")
@@ -1561,9 +1650,9 @@ SaveSettings(*) {
 	IniWriteText(EditCustomRep2.Value, "Custom", "ReplaceTo")
 	IniWrite(ChkCleanSpecial.Value, SettingsFile, "Options", "CleanPunctuation")
 	IniWrite(ChkCleanNumbers.Value, SettingsFile, "Options", "CleanNumbers")
-	IniWrite(ChkAutoCopy.Value, SettingsFile, "Options", "AutoCopy")
-	IniWrite(ChkSelectPasted.Value, SettingsFile, "Options", "SelectPasted")
-	IniWrite(ChkAlwaysOnTop.Value, SettingsFile, "Options", "AlwaysOnTop")
+	IniWrite(AutoCopy, SettingsFile, "Options", "AutoCopy")
+	IniWrite(SelectPasted, SettingsFile, "Options", "SelectPasted")
+	IniWrite(AlwaysOnTop, SettingsFile, "Options", "AlwaysOnTop")
 	IniWrite(CurrentEditW, SettingsFile, "Layout", "EditWidth")
 	IniWrite(EditInputH, SettingsFile, "Layout", "EditInputH")
 	IniWrite(EditOutputH, SettingsFile, "Layout", "EditOutputH")

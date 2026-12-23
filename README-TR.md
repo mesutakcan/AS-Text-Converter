@@ -1,6 +1,6 @@
 # AS Text Converter
 
-[![Version](https://img.shields.io/badge/Version-1.0-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
+[![Version](https://img.shields.io/badge/Version-1.2-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
 [![AutoHotkey](https://img.shields.io/badge/Language-AutoHotkey_v2-green.svg)](https://www.autohotkey.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://www.microsoft.com/windows)
 [![GitHub release](https://img.shields.io/github/v/release/mesutakcan/AS-Text-Converter)](https://github.com/mesutakcan/AS-Text-Converter/releases)
@@ -19,16 +19,16 @@ TextConverter, **AutoHotkey v2.0** ile geliştirilmiş bir Windows masaüstü ar
 ## Özellikler
 
 - **Canlı önizleme:** Giriş metnini düzenlerken dönüştürülmüş metin ile karakter, sözcük ve satır sayıları güncellenir.
-- **Dile duyarlı harf dönüştürme:** Düzenlenebilir alfabe dosyalarını kullanarak dile özgü harfleri dönüştürün; 19 dil için eşleme dosyası dahildir.
-- **Yerel ayara duyarlı harf biçimi:** Harflerin biçimini koruyun veya metni küçük harfe, büyük harfe ya da başlık biçimine dönüştürün. Harf dönüştürme açıkken ASCII çıktıyı korumak için yerel ayardan bağımsız harf biçimi kullanılır. Kapalıyken seçili eşlemenin yerel ayarı, Türkçe `i/İ` ve `ı/I`, Almanca `ß → SS` ve Yunancada sözcük sonundaki `σ → ς` gibi dile özgü kuralları uygulayabilir.
-- **Esnek boşluk işlemleri:** Boşlukları olduğu gibi bırakın, yatay boşlukları kaldırın, özel bir metinle değiştirin, art arda gelen boşlukları teke indirin veya satır sonlarını boşluklara dönüştürün.
-- **Özel karakter kuralları:** Seçili karakterleri kaldırın veya eşleşen karakter listelerini kullanarak bire bir değiştirin.
-- **Temizleme seçenekleri:** ASCII rakamlarını veya noktalama işaretleri ve sembolleri kaldırın.
-- **Kolay giriş ve çıktı:** Giriş alanında bir `.txt` dosyası açın; metni yapıştırın veya alanlardan birindeki metni kopyalayın; dönüştürülen metni UTF-8 `.txt` dosyası olarak kaydedin; girişi temizleyin ya da metni giriş alanına sürükleyin. Sürüklenen dosyaların içeriği yerine dosya adları eklenir.
-- **Ayarlanabilir arayüz:** Pencereyi yeniden boyutlandırın ve giriş/çıktı alanlarının boyutlarını ayırıcı çubukları sürükleyerek değiştirin.
-- **Uygulama menüsü:** Metin açma/kaydetme, giriş alanını temizleme/yapıştırma/kopyalama, alfabe klasörünü açma/alfabeleri yenileme ve pencereyi her zaman üstte tutma gibi File, Edit ve View işlemlerini kullanın. Help menüsünde About bulunur.
-- **Sistem tepsisi menüsü:** Tepsi menüsünden TextConverter'ı açın veya uygulamadan çıkın; standart AutoHotkey menü öğeleri kaldırılmıştır. Tepsi ve uygulama penceresinde `icons/app.ico` kullanılır.
-- **İsteğe bağlı yardımcılar:** Boş olmayan sonuçları otomatik kopyalayın, yapıştırılan metni seçin ve pencereyi her zaman üstte tutun.
+- **Dile duyarlı harf dönüştürme:** Düzenlenebilir alfabe dosyalarını kullanarak dile özgü harfleri dönüştürebilir; 19 dil için eşleme dosyası dahildir.
+- **Yerel ayara duyarlı harf biçimi:** Harflerin biçimini koruyabilir veya metni küçük harfe, büyük harfe ya da başlık biçimine dönüştürebilir. Harf dönüştürme açıkken ASCII çıktıyı korumak için yerel ayardan bağımsız harf biçimi kullanılır. Kapalıyken seçili eşlemenin yerel ayarı, Türkçe `i/İ` ve `ı/I`, Almanca `ß → SS` ve Yunancada sözcük sonundaki `σ → ς` gibi dile özgü kuralları uygulayabilir.
+- **Esnek boşluk işlemleri:** Boşlukları olduğu gibi bırakabilir, yatay boşlukları silebilir veya özel bir metinle değiştirebilir, art arda gelen boşlukları teke indirebilir ve satır sonlarını boşluklara dönüştürebilir.
+- **Özel karakter kuralları:** Seçili karakterleri silebilir veya eşleşen karakter listelerini kullanarak bire bir değiştirebilir.
+- **Temizleme seçenekleri:** ASCII rakamlarını, noktalama işaretleri ve sembolleri veya ASCII dışındaki tüm karakterleri silebilir.
+- **Kolay giriş ve çıktı:** Giriş alanında bir `.txt` dosyası (ANSI, UTF-8 veya BOM'lu UTF-16) açılabilir, metin yapıştırılabilir veya alanlardan birindeki metin kopyalanabilir, dönüştürülen metin UTF-8 `.txt` dosyası olarak kaydedilebilir, giriş temizlenebilir ya da metin giriş alanına sürüklenebilir. Sürüklenen dosyaların içeriği yerine dosya adları eklenir.
+- **Ayarlanabilir arayüz:** Pencere yeniden boyutlandırılabilir; giriş/çıktı alanlarının boyutları ayırıcı çubuklar sürüklenerek değiştirilebilir.
+- **Uygulama menüsü:** Metin açma/kaydetme, giriş alanını temizleme/yapıştırma/kopyalama, alfabe klasörünü açma/alfabeleri yenileme gibi File, Edit ve View işlemleri kullanılabilir. Settings menüsünden otomatik kopyalama, yapıştırılan metni seçme ve her zaman üstte tutma ayarlanabilir. Help menüsünde About (F1) bulunur.
+- **Sistem tepsisi menüsü:** Tepsi menüsünden TextConverter açılabilir veya uygulamadan çıkılabilir; standart AutoHotkey menü öğeleri kaldırılmıştır. Tepsi ve uygulama penceresinde `icons/app.ico` kullanılır.
+- **İsteğe bağlı yardımcılar:** Boş olmayan sonuçları otomatik kopyalayabilir, yapıştırılan metni seçebilir ve pencereyi her zaman üstte tutabilir.
 - **Kalıcı ayarlar:** Dönüştürme seçenekleri ve arayüz boyutları, uygulama kapatıldığında `settings.ini` dosyasına kaydedilir.
 
 ## Gereksinimler
@@ -58,17 +58,18 @@ Giriş alanının altındaki düğmelerle metni temizleyebilir, `.txt` dosyası 
 
 ## Dönüştürme Sırası
 
-Birden fazla seçenek etkin olduğunda TextConverter işlemleri şu sırayla uygular:
+Birden fazla seçenek etkin olduğunda TextConverter önce giriş metnini birleşik Unicode biçimine (NFC) dönüştürür, ardından işlemleri şu sırayla uygular:
 
 1. Özel karakter değiştirme
 2. Seçili dilin karakter eşlemesi
-3. Özel karakter kaldırma
-4. Rakamları kaldırma
-5. Noktalama işaretlerini ve sembolleri kaldırma
-6. Satır sonlarını birleştirme
-7. Art arda gelen yatay boşlukları teke indirme
-8. Harf biçimini dönüştürme
-9. Boşlukları kaldırma veya değiştirme
+3. Özel karakter silme
+4. Rakamları silme
+5. Noktalama işaretlerini ve sembolleri silme
+6. ASCII dışı karakterleri silme
+7. Satır sonlarını birleştirme
+8. Art arda gelen yatay boşlukları teke indirme
+9. Harf biçimini dönüştürme
+10. Boşlukları silme veya değiştirme
 
 Bu sıra önemlidir. Örneğin özel karakter değiştirme, dil eşlemesinden önce; harf biçimi dönüştürme ise temizleme işlemlerinden sonra yapılır.
 
@@ -86,7 +87,7 @@ Biçim:
 - `;` veya `#` ile başlayan satırlar yorum satırıdır.
 - Harf biçimi kuralları için yerel ayar başlığı isteğe bağlıdır: `; locale: tr-TR`
 - Eşlemeler `kaynak=hedef` biçimindedir (ayraç olarak ilk `=` kullanılır).
-- Hedef boş bırakılırsa harf dönüştürme açıkken kaynak karakter kaldırılır.
+- Hedef boş bırakılırsa harf dönüştürme açıkken kaynak karakter silinir.
 - Dosyayı UTF-8 olarak kaydedin; uzantısı (`.txt`) olmadan dosya adı dil listesinde gösterilir.
 
 Örnek (`alphabets/Turkish.txt`):
@@ -106,14 +107,20 @@ Biçim:
 ö=o
 ş=s
 ü=u
+Â=A
+Î=I
+Û=U
+â=a
+î=i
+û=u
 ```
 
 Özel karakter değiştirme için ilk alana kaynak karakterleri, ikinci alana karşılık gelen karakterleri girin. Değiştirme, yalnızca iki alandaki karakter sayısı aynı olduğunda etkinleşir; karakterler konumlarına göre eşleştirilir.
 
 ## Bilinen Sorunlar
 
-- **Noktalama işaretlerini temizleme işlemi sembolleri ve emojileri de kaldırır.** Unicode harflerini, birleştirici işaretleri, rakamları ve boşlukları korur; diğer karakterleri kaldırır.
-- **Rakam temizleme yalnızca ASCII rakamlarını (`0–9`) kaldırır.** Diğer yazı sistemlerindeki rakamlar bu seçenek kapsamında değildir.
+- **Noktalama işaretlerini temizleme işlemi sembolleri ve emojileri de siler.** Unicode harflerini, birleştirici işaretleri, rakamları ve boşlukları korur; diğer karakterleri siler.
+- **Rakam temizleme yalnızca ASCII rakamlarını (`0–9`) siler.** Diğer yazı sistemlerindeki rakamlar bu seçenek kapsamında değildir.
 - **Dosyaları sürükleyip bırakmak içeriklerini içe aktarmaz.** Dosya adları giriş metnine eklenir.
 
 ## Proje Yapısı

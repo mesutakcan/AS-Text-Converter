@@ -1,6 +1,6 @@
 # AS Text Converter
 
-[![Version](https://img.shields.io/badge/Version-1.0-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
+[![Version](https://img.shields.io/badge/Version-1.2-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
 [![AutoHotkey](https://img.shields.io/badge/Language-AutoHotkey_v2-green.svg)](https://www.autohotkey.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://www.microsoft.com/windows)
 [![GitHub release](https://img.shields.io/github/v/release/mesutakcan/AS-Text-Converter)](https://github.com/mesutakcan/AS-Text-Converter/releases)
@@ -23,10 +23,10 @@ TextConverter is a Windows desktop utility built with **AutoHotkey v2.0**. It co
 - **Locale-aware letter case:** keep the original case or convert to lowercase, uppercase, or title case. With transliteration enabled, invariant casing is used to preserve ASCII output. With transliteration off, the selected map's locale can apply language-specific casing (such as Turkish `i/İ` and `ı/I`, German `ß → SS`, and Greek word-final `σ → ς`).
 - **Flexible whitespace handling:** keep spaces, remove horizontal whitespace, replace it with custom text, collapse repeated horizontal whitespace, or merge line breaks into spaces.
 - **Custom character rules:** remove selected characters or replace characters one-to-one with paired lists.
-- **Cleanup options:** remove ASCII digits or punctuation/symbols.
-- **Convenient input and output:** open a `.txt` file in the input, paste or copy either text field, save converted text as a UTF-8 `.txt` file, clear the input, or drag text into the input area. Dragging files inserts their names.
+- **Cleanup options:** remove ASCII digits, punctuation/symbols, or all non-ASCII characters.
+- **Convenient input and output:** open a `.txt` file (ANSI, UTF-8, or UTF-16 with BOM) in the input, paste or copy either text field, save converted text as a UTF-8 `.txt` file, clear the input, or drag text into the input area. Dragging files inserts their names.
 - **Adjustable interface:** resize the window and drag the splitters to change the input and output areas.
-- **Application menu:** use File, Edit, and View actions such as opening/saving text, clearing/pasting/copying text, opening or refreshing alphabets, and toggling always-on-top. The Help menu includes About.
+- **Application menu:** use File, Edit, and View actions such as opening/saving text, clearing/pasting/copying text, and opening or refreshing alphabets. The Settings menu controls automatic copying, selection of pasted text, and always-on-top. The Help menu includes About (F1).
 - **System tray menu:** open Text Converter or exit from the tray; the standard AutoHotkey menu items are removed. The tray and application window use `icons/app.ico`.
 - **Optional helpers:** automatically copy non-empty results, select pasted text, and keep the window on top.
 - **Persistent settings:** conversion options and layout dimensions are saved to `settings.ini` when the application closes.
@@ -58,17 +58,18 @@ Use the buttons below the input to clear, open a `.txt` file, copy, or paste tex
 
 ## Conversion Order
 
-When multiple options are enabled, TextConverter applies them in this order:
+When multiple options are enabled, TextConverter first converts the input to composed Unicode form (NFC) and then applies the options in this order:
 
 1. Custom character replacement
 2. Selected language's character map
 3. Custom character removal
 4. Number removal
 5. Punctuation and symbol removal
-6. Merge line breaks
-7. Collapse repeated horizontal whitespace
-8. Letter-case conversion
-9. Space removal or replacement
+6. Non-ASCII character removal
+7. Merge line breaks
+8. Collapse repeated horizontal whitespace
+9. Letter-case conversion
+10. Space removal or replacement
 
 This order matters. For example, custom replacements happen before the language map, while case conversion happens after cleanup.
 
