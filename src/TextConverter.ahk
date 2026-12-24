@@ -2,8 +2,8 @@
 AS Text Converter
 Open source utility that converts text using various algorithms.
 =============================
-v1.2
-23/12/2026
+v1.3
+24/12/2026
 =============================
 Mesut Akcan
 makcan@gmail.com
@@ -16,21 +16,28 @@ mesutakcan.blogspot.com
 
 ;@Ahk2Exe-SetName AS Text Converter
 ;@Ahk2Exe-SetDescription Converts text using various algorithms
-;@Ahk2Exe-SetFileVersion 1.2
+;@Ahk2Exe-SetFileVersion 1.3
 ;@Ahk2Exe-SetCopyright ©2026 Mesut Akcan
 ;@Ahk2Exe-SetMainIcon icons\app.ico
+;@Ahk2Exe-AddResource icons\clear.ico, 160
+;@Ahk2Exe-AddResource icons\open.ico, 161
+;@Ahk2Exe-AddResource icons\copy.ico, 162
+;@Ahk2Exe-AddResource icons\paste.ico, 163
+;@Ahk2Exe-AddResource icons\save.ico, 164
+;@Ahk2Exe-AddResource icons\refresh.ico, 165
 
 #Include IconButton.ahk
 #Include CtrlToolTip.ahk
 
 appName := "AS Text Converter"
-appVer := "v1.2"
+appVer := "v1.3"
 
 SettingsFile := A_ScriptDir "\settings.ini"
 AlphabetsDir := A_ScriptDir "\alphabets"
 ActiveAlphabetMap := Map()
 ActiveLocale := ""
 AlphabetNames := []
+AlphabetError := ""
 SettingsSaved := false
 IsLayoutReady := false
 IsAdjustingLayout := false
@@ -62,17 +69,17 @@ AlwaysOnTop := false
 
 MainMenu := MenuBar()
 FileMenu := Menu()
-FileMenu.Add("&Open text file...", OpenTextFile)
-FileMenu.Add("&Save converted text...", SaveResult)
+FileMenu.Add("&Open text file...`tCtrl+O", OpenTextFile)
+FileMenu.Add("&Save converted text...`tCtrl+S", SaveResult)
 FileMenu.Add()
 FileMenu.Add("E&xit", (*) => ExitApp())
 
 EditMenu := Menu()
-EditMenu.Add("&Clear input", ClearAll)
+EditMenu.Add("&Clear input`tCtrl+L", ClearAll)
 EditMenu.Add()
 EditMenu.Add("&Paste input", PasteInput)
 EditMenu.Add("Copy &input", CopyInput)
-EditMenu.Add("Copy &result", CopyResult)
+EditMenu.Add("Copy &result`tCtrl+Shift+C", CopyResult)
 
 ViewMenu := Menu()
 ViewMenu.Add("Open &alphabets folder", OpenAlphabetsFolder)
@@ -101,22 +108,22 @@ TxtCharCount := MyGui.Add("Text", "x+10 yp w320 Right cGray", "Characters: 0 | W
 EditInput := MyGui.Add("Edit", "xm y+5 w460 r5 WantReturn")
 EditInput.OnEvent("Change", OnEditInputChange)
 BtnClear := IconButton(MyGui, "xm y+3 w28 h24")
-BtnClear.SetIcon(A_ScriptDir "\icons\clear.ico", 1, 16, "center")
+SetButtonIcon(BtnClear, "clear")
 BtnOpenInput := IconButton(MyGui, "x+2 yp w28 h24")
-BtnOpenInput.SetIcon(A_ScriptDir "\icons\open.ico", 1, 16, "center")
+SetButtonIcon(BtnOpenInput, "open")
 BtnCopyInput := IconButton(MyGui, "x+2 yp w28 h24")
-BtnCopyInput.SetIcon(A_ScriptDir "\icons\copy.ico", 1, 16, "center")
+SetButtonIcon(BtnCopyInput, "copy")
 BtnPaste := IconButton(MyGui, "x+2 yp w28 h24")
-BtnPaste.SetIcon(A_ScriptDir "\icons\paste.ico", 1, 16, "center")
+SetButtonIcon(BtnPaste, "paste")
 SplitterInput := CreateSplitterBar(460, SplitterH)
 
 ; 2. Read-only output text box
 LblOutput := MyGui.Add("Text", "xm y+6", "Converted Text:")
 EditOutput := MyGui.Add("Edit", "xm y+4 w460 r5 ReadOnly BackgroundF4F4F4")
 BtnCopy := IconButton(MyGui, "xm y+3 w28 h24")
-BtnCopy.SetIcon(A_ScriptDir "\icons\copy.ico", 1, 16, "center")
+SetButtonIcon(BtnCopy, "copy")
 BtnSave := IconButton(MyGui, "x+2 yp w28 h24")
-BtnSave.SetIcon(A_ScriptDir "\icons\save.ico", 1, 16, "center")
+SetButtonIcon(BtnSave, "save")
 SplitterOutput := CreateSplitterBar(460, SplitterH)
 
 ; --- OPTIONS SECTION ---
@@ -130,9 +137,9 @@ TrackBottom(ctrl) {
 LblLanguage := TrackBottom(MyGui.Add("Text", "xm y+10 w75", "Language:"))
 DdlAlphabet := TrackBottom(MyGui.Add("DropDownList", "x+4 yp-3 w295"))
 BtnOpenAlphabets := TrackBottom(IconButton(MyGui, "x+4 yp-1 w28 h24"))
-BtnOpenAlphabets.SetIcon(A_ScriptDir "\icons\open.ico", 1, 16, "center")
+SetButtonIcon(BtnOpenAlphabets, "open")
 BtnRefreshAlphabets := TrackBottom(IconButton(MyGui, "x+4 yp w28 h24"))
-BtnRefreshAlphabets.SetIcon(A_ScriptDir "\icons\refresh.ico", 1, 16, "center")
+SetButtonIcon(BtnRefreshAlphabets, "refresh")
 ChkTransliterate := TrackBottom(MyGui.Add("CheckBox", "xm y+8 w460 Checked", "Replace characters"))
 
 ; 1. Group: Space operations
@@ -156,23 +163,23 @@ TrackBottom(MyGui.Add("GroupBox", "xm y+22 w460 h90 Section", "Custom Character 
 ChkCustomDel := TrackBottom(MyGui.Add("CheckBox", "xs+12 ys+25 w175", "Characters to remove:"))
 EditCustomDel := TrackBottom(MyGui.Add("Edit", "x+5 yp-3 w218", "?!/\*"))
 BtnClearCustomDel := TrackBottom(IconButton(MyGui, "x+4 yp w24 h24"))
-BtnClearCustomDel.SetIcon(A_ScriptDir "\icons\clear.ico", 1, 16, "center")
+SetButtonIcon(BtnClearCustomDel, "clear")
 
 ChkCustomRep := TrackBottom(MyGui.Add("CheckBox", "xs+12 y+12 w175 Disabled", "Characters to replace:"))
 EditCustomRep1 := TrackBottom(MyGui.Add("Edit", "x+5 yp-3 w84"))
 BtnClearCustomRep1 := TrackBottom(IconButton(MyGui, "x+3 yp w24 h24"))
-BtnClearCustomRep1.SetIcon(A_ScriptDir "\icons\clear.ico", 1, 16, "center")
+SetButtonIcon(BtnClearCustomRep1, "clear")
 TrackBottom(MyGui.Add("Text", "x+5 yp+3 w10 Center", "→"))
 EditCustomRep2 := TrackBottom(MyGui.Add("Edit", "x+4 yp-3 w84"))
 BtnClearCustomRep2 := TrackBottom(IconButton(MyGui, "x+3 yp w24 h24"))
-BtnClearCustomRep2.SetIcon(A_ScriptDir "\icons\clear.ico", 1, 16, "center")
+SetButtonIcon(BtnClearCustomRep2, "clear")
 
 ; 4. Group: Extra cleanup
 GrpCleanup := TrackBottom(MyGui.Add("GroupBox", "xm y+22 w460 h85 Section", "Extra Cleanup"))
 ChkCleanNumbers := TrackBottom(MyGui.Add("CheckBox", "xs+12 ys+25", "Remove numbers"))
 ChkMergeLines := TrackBottom(MyGui.Add("CheckBox", "x+12 yp", "Merge lines"))
 ChkRemoveNonAscii := TrackBottom(MyGui.Add("CheckBox", "x+12 yp", "Remove non-ASCII characters"))
-ChkCleanSpecial := TrackBottom(MyGui.Add("CheckBox", "xs+12 y+12", "Remove all punctuation (.,:;!?-_/()[]{} etc.)"))
+ChkCleanSpecial := TrackBottom(MyGui.Add("CheckBox", "xs+12 y+12", "Remove punctuation and symbols (.,:;!?+= etc.)"))
 
 ; Event handlers
 Controls := [RadSpaceKeep, RadSpaceDel, RadSpaceRep,
@@ -256,6 +263,10 @@ OnMessage(0x0202, OnSplitterLButtonUp)
 
 HotIfWinActive("ahk_id " MyGui.Hwnd)
 Hotkey("F1", About)
+Hotkey("^o", OpenTextFile)
+Hotkey("^s", SaveResult)
+Hotkey("^l", ClearAll)
+Hotkey("^+c", CopyResult)
 HotIfWinActive()
 
 EditDropTarget := RegisterEditDropTarget(EditInput, InsertDroppedText, InsertDroppedFileNames)
@@ -274,6 +285,8 @@ if (AlwaysOnTop) {
 	ToggleOnTop()
 }
 
+ShowAlphabetWarning()
+
 ; --- FUNCTIONS ---
 
 ShowMainWindow(*) {
@@ -282,10 +295,11 @@ ShowMainWindow(*) {
 }
 
 LoadAlphabetList(selectedName := "Turkish") {
-	global AlphabetsDir, AlphabetNames, ActiveAlphabetMap, ActiveLocale, DdlAlphabet
+	global AlphabetsDir, AlphabetNames, ActiveAlphabetMap, ActiveLocale, DdlAlphabet, AlphabetError
 
+	AlphabetError := ""
 	if (!DirExist(AlphabetsDir)) {
-		DirCreate(AlphabetsDir)
+		try DirCreate(AlphabetsDir)
 	}
 
 	rawNames := ""
@@ -308,6 +322,7 @@ LoadAlphabetList(selectedName := "Turkish") {
 	if (!AlphabetNames.Length) {
 		ActiveAlphabetMap := Map()
 		ActiveLocale := ""
+		AlphabetError := "No alphabet files were found in:`n" AlphabetsDir
 		UpdateReplaceLabel()
 		return
 	}
@@ -341,20 +356,22 @@ UpdateReplaceLabel() {
 }
 
 LoadAlphabetMap(alphabetName) {
-	global AlphabetsDir, ActiveAlphabetMap, ActiveLocale
+	global AlphabetsDir, ActiveAlphabetMap, ActiveLocale, AlphabetError
 
 	ActiveAlphabetMap := Map()
 	ActiveLocale := ""
+	AlphabetError := ""
 	if (alphabetName = "") {
 		return
 	}
 
 	filePath := AlphabetsDir "\" alphabetName ".txt"
-	if (!FileExist(filePath)) {
+	try {
+		content := FileRead(filePath, "UTF-8")
+	} catch as err {
+		AlphabetError := "Could not load the alphabet file:`n" filePath "`n`n" err.Message
 		return
 	}
-
-	content := FileRead(filePath, "UTF-8")
 	if (SubStr(content, 1, 1) = Chr(0xFEFF)) {
 		content := SubStr(content, 2)
 	}
@@ -378,6 +395,20 @@ LoadAlphabetMap(alphabetName) {
 			ActiveAlphabetMap[key] := val
 		}
 	}
+
+	if (!ActiveAlphabetMap.Count) {
+		AlphabetError := "No character rules were found in:`n" filePath
+	}
+}
+
+ShowAlphabetWarning() {
+	global AlphabetError, MyGui
+
+	if (AlphabetError = "") {
+		return
+	}
+	MyGui.Opt("+OwnDialogs")
+	MsgBox(AlphabetError "`n`nCharacter replacement is not available. Other features can still be used.", "Alphabet warning", "Icon!")
 }
 
 OnAlphabetChange(*) {
@@ -385,12 +416,14 @@ OnAlphabetChange(*) {
 	LoadAlphabetMap(DdlAlphabet.Text)
 	UpdateReplaceLabel()
 	ConvertText()
+	ShowAlphabetWarning()
 }
 
 RefreshAlphabets(*) {
 	global DdlAlphabet
 	LoadAlphabetList(DdlAlphabet.Text)
 	ConvertText()
+	ShowAlphabetWarning()
 }
 
 OpenAlphabetsFolder(*) {
@@ -638,7 +671,7 @@ ConvertText() {
 
 	; 5. Remove punctuation
 	if (ChkCleanSpecial.Value) {
-		str := RegExReplace(str, "[^\p{L}\p{M}\p{N}\s]", "")
+		str := RegExReplace(str, "(*UCP)[^\p{L}\p{M}\p{N}\s]", "")
 	}
 
 	; 6. Remove non-ASCII characters
@@ -695,8 +728,8 @@ SetOutputText(text) {
 	if (BtnSave.Enabled != shouldEnable) {
 		BtnSave.Enabled := shouldEnable
 	}
-	SyncMenuItemEnabled(EditMenu, "Copy &result", shouldEnable)
-	SyncMenuItemEnabled(FileMenu, "&Save converted text...", shouldEnable)
+	SyncMenuItemEnabled(EditMenu, "Copy &result`tCtrl+Shift+C", shouldEnable)
+	SyncMenuItemEnabled(FileMenu, "&Save converted text...`tCtrl+S", shouldEnable)
 }
 
 UpdateCounters(str) {
@@ -720,7 +753,7 @@ UpdateClearButtons(inputHasText, customDeleteHasText, customReplaceFromHasText, 
 	if (BtnClear.Enabled != inputHasText) {
 		BtnClear.Enabled := inputHasText
 	}
-	SyncMenuItemEnabled(EditMenu, "&Clear input", inputHasText)
+	SyncMenuItemEnabled(EditMenu, "&Clear input`tCtrl+L", inputHasText)
 	if (BtnClearCustomDel.Enabled != customDeleteHasText) {
 		BtnClearCustomDel.Enabled := customDeleteHasText
 	}
@@ -738,6 +771,16 @@ CopyInput(*) {
 		return
 	}
 	try A_Clipboard := text
+}
+
+SetButtonIcon(button, name) {
+	static ResourceIds := Map("clear", 160, "open", 161, "copy", 162, "paste", 163, "save", 164, "refresh", 165)
+
+	if A_IsCompiled {
+		button.SetIcon(A_ScriptFullPath, -ResourceIds[name], 16, "center")
+	} else {
+		button.SetIcon(A_ScriptDir "\icons\" name ".ico", 1, 16, "center")
+	}
 }
 
 OpenTextFile(*) {
@@ -808,6 +851,10 @@ ReadTextFile(path) {
 		return StrGet(swapped, count, "UTF-16")
 	}
 
+	if DllCall("msvcrt\memchr", "Ptr", data, "Int", 0, "UPtr", size, "Cdecl Ptr") {
+		throw Error("Unsupported text encoding or binary file")
+	}
+
 	; MB_ERR_INVALID_CHARS makes the call fail if the bytes are not valid UTF-8
 	isUtf8 := DllCall("MultiByteToWideChar", "UInt", 65001, "UInt", 0x8, "Ptr", data, "Int", size, "Ptr", 0, "Int", 0, "Int")
 	return StrGet(data, size, isUtf8 ? "UTF-8" : "CP0")
@@ -834,6 +881,15 @@ SaveResult(*) {
 	path := FileSelect("S16", "ConvertedText.txt", "Save converted text", "Text files (*.txt)")
 	if (path = "") {
 		return
+	}
+
+	SplitPath(path, , , &ext)
+	if (ext = "") {
+		path .= ".txt"
+		; The dialog's overwrite prompt only checked the name without the extension
+		if (FileExist(path) && MsgBox(path " already exists.`nDo you want to replace it?", "Confirm Save As", "YesNo Icon! Default2") != "Yes") {
+			return
+		}
 	}
 
 	text := RegExReplace(text, "\r\n|\r|\n", "`r`n")

@@ -1,5 +1,15 @@
 ﻿# Changelog
 
+## v1.3 (24/12/2026)
+
+- Button icons are embedded in the compiled executable; the `icons` folder is only needed when running the script.
+- A warning is shown when alphabet files are missing, cannot be read, or contain no rules.
+- New shortcuts: Ctrl+O (open), Ctrl+S (save), Ctrl+L (clear input), Ctrl+Shift+C (copy result).
+- `.txt` is added when a file is saved without an extension.
+- The punctuation option is now labeled "Remove punctuation and symbols".
+- Fixed: punctuation cleanup removed non-breaking spaces and joined words.
+- Fixed: files without a BOM that contain zero bytes opened as empty text; a warning is now shown.
+
 ## v1.2 (23/12/2026)
 
 - New "Remove non-ASCII characters" option, applied after character replacement.

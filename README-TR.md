@@ -1,6 +1,6 @@
 # AS Text Converter
 
-[![Version](https://img.shields.io/badge/Version-1.2-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
+[![Version](https://img.shields.io/badge/Version-1.3-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
 [![AutoHotkey](https://img.shields.io/badge/Language-AutoHotkey_v2-green.svg)](https://www.autohotkey.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://www.microsoft.com/windows)
 [![GitHub release](https://img.shields.io/github/v/release/mesutakcan/AS-Text-Converter)](https://github.com/mesutakcan/AS-Text-Converter/releases)
@@ -27,7 +27,8 @@ TextConverter, **AutoHotkey v2.0** ile geliştirilmiş bir Windows masaüstü ar
 - **Kolay giriş ve çıktı:** Giriş alanında bir `.txt` dosyası (ANSI, UTF-8 veya BOM'lu UTF-16) açılabilir, metin yapıştırılabilir veya alanlardan birindeki metin kopyalanabilir, dönüştürülen metin UTF-8 `.txt` dosyası olarak kaydedilebilir, giriş temizlenebilir ya da metin giriş alanına sürüklenebilir. Sürüklenen dosyaların içeriği yerine dosya adları eklenir.
 - **Ayarlanabilir arayüz:** Pencere yeniden boyutlandırılabilir; giriş/çıktı alanlarının boyutları ayırıcı çubuklar sürüklenerek değiştirilebilir.
 - **Uygulama menüsü:** Metin açma/kaydetme, giriş alanını temizleme/yapıştırma/kopyalama, alfabe klasörünü açma/alfabeleri yenileme gibi File, Edit ve View işlemleri kullanılabilir. Settings menüsünden otomatik kopyalama, yapıştırılan metni seçme ve her zaman üstte tutma ayarlanabilir. Help menüsünde About (F1) bulunur.
-- **Sistem tepsisi menüsü:** Tepsi menüsünden TextConverter açılabilir veya uygulamadan çıkılabilir; standart AutoHotkey menü öğeleri kaldırılmıştır. Tepsi ve uygulama penceresinde `icons/app.ico` kullanılır.
+- **Sistem tepsisi menüsü:** Tepsi menüsünden TextConverter açılabilir veya uygulamadan çıkılabilir; standart AutoHotkey menü öğeleri kaldırılmıştır. Tepsi ve uygulama penceresinde `app.ico` simgesi kullanılır.
+- **Klavye kısayolları:** Ctrl+O ile metin dosyası açılır, Ctrl+S ile dönüştürülen metin kaydedilir, Ctrl+L ile giriş temizlenir, Ctrl+Shift+C ile sonuç kopyalanır, F1 ile About açılır.
 - **İsteğe bağlı yardımcılar:** Boş olmayan sonuçları otomatik kopyalayabilir, yapıştırılan metni seçebilir ve pencereyi her zaman üstte tutabilir.
 - **Kalıcı ayarlar:** Dönüştürme seçenekleri ve arayüz boyutları, uygulama kapatıldığında `settings.ini` dosyasına kaydedilir.
 
@@ -41,7 +42,7 @@ TextConverter, **AutoHotkey v2.0** ile geliştirilmiş bir Windows masaüstü ar
 ### GitHub Releases'teki EXE'yi çalıştırma
 
 1. [GitHub Releases](https://github.com/mesutakcan/AS-Text-Converter/releases) sayfasından `TextConverter_x64.exe` veya `TextConverter_x86.exe` dosyasını indirin. 64 bit Windows için x64, 32 bit Windows için x86 sürümünü kullanın.
-2. EXE dosyasını, `icons/` ve `alphabets/` klasörlerinin yanında ve yazma izniniz olan bir klasörde tutun. Yalnızca EXE'yi indirdiyseniz sürümün **Source code (zip)** arşivinde `TextConverter.ahk` dosyasının bulunduğu klasördeki `icons/` ve `alphabets/` klasörlerini EXE ile aynı klasöre kopyalayın. Derlenmiş sürüm için `.ahk` yardımcı dosyaları gerekmez.
+2. EXE dosyasını, `alphabets/` klasörünün yanında ve yazma izniniz olan bir klasörde tutun. Yalnızca EXE'yi indirdiyseniz sürümün **Source code (zip)** arşivinde `TextConverter.ahk` dosyasının bulunduğu klasördeki `alphabets/` klasörünü EXE ile aynı klasöre kopyalayın. Simgeler EXE dosyasının içindedir; `.ahk` yardımcı dosyaları gerekmez. Alfabe dosyaları olmadan uygulama yine çalışır, ancak dile göre harf değiştirme kullanılamaz.
 3. Uygulamayı başlatmak için EXE dosyasına çift tıklayın. AutoHotkey'i ayrıca yüklemeniz gerekmez. Uygulama `settings.ini` dosyasını EXE'nin yanına kaydeder; bu nedenle klasör yazılabilir olmalıdır.
 
 İndirilen EXE dosyaları için Windows bir güvenlik uyarısı gösterebilir. Dosyayı yalnızca projenin resmi sürüm sayfasından indirdiyseniz çalıştırın; çalıştırmak için Windows güvenlik özelliklerini devre dışı bırakmayın.

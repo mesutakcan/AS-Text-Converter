@@ -1,6 +1,6 @@
 # AS Text Converter
 
-[![Version](https://img.shields.io/badge/Version-1.2-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
+[![Version](https://img.shields.io/badge/Version-1.3-brightgreen.svg)](https://github.com/mesutakcan/AS-Text-Converter/releases)
 [![AutoHotkey](https://img.shields.io/badge/Language-AutoHotkey_v2-green.svg)](https://www.autohotkey.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://www.microsoft.com/windows)
 [![GitHub release](https://img.shields.io/github/v/release/mesutakcan/AS-Text-Converter)](https://github.com/mesutakcan/AS-Text-Converter/releases)
@@ -27,8 +27,9 @@ TextConverter is a Windows desktop utility built with **AutoHotkey v2.0**. It co
 - **Convenient input and output:** open a `.txt` file (ANSI, UTF-8, or UTF-16 with BOM) in the input, paste or copy either text field, save converted text as a UTF-8 `.txt` file, clear the input, or drag text into the input area. Dragging files inserts their names.
 - **Adjustable interface:** resize the window and drag the splitters to change the input and output areas.
 - **Application menu:** use File, Edit, and View actions such as opening/saving text, clearing/pasting/copying text, and opening or refreshing alphabets. The Settings menu controls automatic copying, selection of pasted text, and always-on-top. The Help menu includes About (F1).
-- **System tray menu:** open Text Converter or exit from the tray; the standard AutoHotkey menu items are removed. The tray and application window use `icons/app.ico`.
+- **System tray menu:** open Text Converter or exit from the tray; the standard AutoHotkey menu items are removed. The tray and application window use `app.ico`.
 - **Optional helpers:** automatically copy non-empty results, select pasted text, and keep the window on top.
+- **Keyboard shortcuts:** Ctrl+O opens a text file, Ctrl+S saves the converted text, Ctrl+L clears the input, Ctrl+Shift+C copies the result, and F1 opens About.
 - **Persistent settings:** conversion options and layout dimensions are saved to `settings.ini` when the application closes.
 
 ## Requirements
@@ -41,7 +42,7 @@ TextConverter is a Windows desktop utility built with **AutoHotkey v2.0**. It co
 ### Run a release executable
 
 1. Download `TextConverter_x64.exe` or `TextConverter_x86.exe` from the [GitHub Releases](https://github.com/mesutakcan/AS-Text-Converter/releases) page. Use x64 on 64-bit Windows and x86 on 32-bit Windows.
-2. Keep the executable in a writable folder alongside the `icons/` and `alphabets/` directories. If you downloaded only the executable, copy `icons/` and `alphabets/` from the folder containing `TextConverter.ahk` in the release's **Source code (zip)** archive into the same folder as the executable. The compiled version does not need the `.ahk` helper files.
+2. Keep the executable in a writable folder alongside the `alphabets/` directory. If you downloaded only the executable, copy `alphabets/` from the folder containing `TextConverter.ahk` in the release's **Source code (zip)** archive into the same folder as the executable. Icons are built into the executable, and the `.ahk` helper files are not needed. Without alphabet files the app still runs, but language character replacement is unavailable.
 3. Double-click the executable to start the application. AutoHotkey does not need to be installed separately. The app saves `settings.ini` beside the executable, so the folder must be writable.
 
 Windows may display a security warning for downloaded executables. Only run the file if it came from the official project release; do not disable Windows security features to run it.
